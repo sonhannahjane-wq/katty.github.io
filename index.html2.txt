@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Message</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #fbe9e7, #e0f7fa);
+      color: #333;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+    }
+
+    h1 {
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">💌 Special Message 💌</h1>
+    <p id="message"></p>
+    <div class="footer">Made with love 💖</div>
+  </div>
+
+  <script>
+    // --- Custom messages here ---
+    const messages = {
+      "jimjim": "Hii loveyy, it's mee  -the cutest person in the whole world! It's already 1:47 am in the morning and all I could think about is you. I just want to tell and remind you of something. There were days that we felt distant to each other and all I could feel was emptiness. I just know that I miss your presence and affection. I don't wanna go back to those days that felt very cold. I want you back, my lovee. I miss youu. I love you. I want us back, not just the half of it, I want it all! I am hoping for you to trust me again and continue to tell me things without hesitations.  It may sound like I am proposing rn but... CAN I BE YOUR KAKAMPI AGAIN? 🌷",
+      "jamie": "Jamie, you are such a gentle soul. The world feels calmer and softer with you in it 🌸",
+      "taylor": "Taylor, your presence is a gift. Thank you for being a constant reminder of love and peace 🌼"
+    };
+
+    // --- Get the person's name from the link ---
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('to')?.toLowerCase();
+
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+
+    if (name && messages[name]) {
+      title.textContent = `For ${name.charAt(0).toUpperCase() + name.slice(1)} 💖`;
+      message.textContent = messages[name];
+    } else {
+      title.textContent = "Hello, Beautiful Soul 🌿";
+      message.textContent = "This space is meant to bring a little peace and love into your day. You are valued, loved, and appreciated — never forget that.";
+    }
+  </script>
+</body>
+</html>
